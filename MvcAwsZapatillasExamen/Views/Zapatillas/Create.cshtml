@@ -1,0 +1,54 @@
+﻿@model MvcAwsZapatillasExamen.Models.Zapatilla
+
+@{
+    ViewData["Title"] = "Insertar Zapatilla";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0 fw-bold">Insertar Zapatilla en Base de Datos</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        
+                        <div class="mb-3">
+                            <label asp-for="Nombre" class="form-label fw-semibold">Nombre del Producto</label>
+                            <input asp-for="Nombre" class="form-control form-control-lg" placeholder="Ej: Nike Air Max 90" required />
+                            <span asp-validation-for="Nombre" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Descripcion" class="form-label fw-semibold">Descripción</label>
+                            <textarea asp-for="Descripcion" class="form-control" rows="3" placeholder="Añada los detalles o especificaciones técnicas..." required></textarea>
+                            <span asp-validation-for="Descripcion" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Subir Fotografía</label>
+                            <input type="file" name="imagenFile" class="form-control" accept="image/*" required />
+                            <div class="form-text text-muted">El archivo se enviará al Storage S3 y guardaremos su URL en MySQL.</div>
+                        </div>
+
+                        <div class="d-grid gap-2 pt-2">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">Guardar Registro</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Volver al Catálogo</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+}
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
